@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lofi Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ─── TOPBAR ─── -->
+  <header class="topbar">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search for lofi tracks, playlists, artists..." />
+    </div>
+    <div class="topbar-actions">
+      <div id="guestButtons">
+        <button class="btn-login" id="openLogin">Log in</button>
+        <button class="btn-signup" id="openRegister">Sign up</button>
+      </div>
+      <div id="userButton" class="hidden">
+        <button class="btn-user" id="userBtn">
+          <div class="user-avatar-sm" id="userAvatarSm">U</div>
+          <span id="userNameDisplay">User</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">♪</div>
+      <div class="logo-text">
+        <h1>Lofi Hub</h1>
+        <p>Focus · Relax · Study</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        Home
+      </a>
+      <a class="nav-item" id="navExplore" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        Explore
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+        Favorites
+      </a>
+      <a class="nav-item" id="navStats" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+        Statistics
+      </a>
+
+      <!-- My Playlists -->
+      <div class="nav-section" style="display:flex;align-items:center;justify-content:space-between;padding-right:12px">
+        My Playlists
+        <button class="btn-new-playlist" id="btnNewPlaylist" title="New playlist">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+      </div>
+      <div id="sidebarPlaylists">
+        <div class="sidebar-playlist-empty" id="sidebarPlaylistEmpty">
+          <span>Log in to create playlists</span>
+        </div>
+      </div>
+
+      <!-- Genres -->
+      <div class="nav-section">Genres</div>
+      <div class="genre-tag active">All</div>
+      <div class="genre-tag">Beats</div>
+      <div class="genre-tag">Chill</div>
+      <div class="genre-tag">Jazz</div>
+      <div class="genre-tag">Rain</div>
+      <div class="genre-tag">Night</div>
+      <div class="genre-tag">Piano</div>
+      <div class="genre-tag">Nature</div>
+    </nav>
+
+  </aside>
+
+  <!-- ─── MAIN ─── -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-scene"></div>
+      <div class="rain-overlay"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-tag">Welcome to Lofi Hub</p>
+        <h2>Chill beats to<br>study / <span>relax</span></h2>
+        <p>The best lofi hip hop beats to help you focus, study, relax and sleep.</p>
+        <button class="btn-start">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          Start Listening
+        </button>
+      </div>
+    </div>
+
+    <!-- MY PLAYLISTS (chỉ hiện khi đã login) -->
+    <div class="section" id="sectionMyPlaylists" style="display:none">
+      <div class="section-header">
+        <h3>My Playlists</h3>
+        <button id="btnNewPlaylist2">+ New playlist</button>
+      </div>
+      <div class="my-playlist-grid" id="myPlaylistGrid"></div>
+    </div>
+
+    <!-- TRACK LIST -->
+    <div class="section" id="sectionBrowse" style="margin-top:24px">
+      <div class="section-header">
+        <h3 id="trackSectionTitle">All Tracks</h3>
+      </div>
+      <div class="track-list" id="trackList">
+        <div class="tracks-loading">
+          <div class="loading-spinner"></div>
+          <span>Loading tracks...</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ─── RIGHT BAR ─── -->
+  <aside class="rightbar">
+    <div class="now-playing">
+      <div class="np-label">Now Playing</div>
+      <div class="np-cover">
+        <div class="np-cover-art g1"></div>
+        <div class="np-cover-overlay">
+          <div class="np-play-btn" id="npPlayBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--bg);margin-left:2px">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="np-info">
+        <h4 id="npTitle">—</h4>
+        <span id="npArtist">Select a track</span>
+      </div>
+      <div class="np-progress">
+        <div class="progress-bar" id="npProgressBar">
+          <div class="progress-fill" id="npFill"></div>
+        </div>
+        <div class="progress-times">
+          <span id="npCurrent">0:00</span>
+          <span id="npTotal">0:00</span>
+        </div>
+      </div>
+      <div class="np-controls">
+        <button class="ctrl-btn" id="npShuffle">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8" />
+            <line x1="4" x2="21" y1="20" y2="3" />
+            <polyline points="21 16 21 21 16 21" />
+            <line x1="15" x2="4" y1="15" y2="4" />
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="npPrev">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="19 20 9 12 19 4 19 20" />
+            <line x1="5" x2="5" y1="19" y2="5" />
+          </svg>
+        </button>
+        <button class="ctrl-btn main" id="npPlayPause">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="npNext">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 15 12 5 20 5 4" />
+            <line x1="19" x2="19" y1="5" y2="19" />
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="npRepeat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9" />
+            <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+            <polyline points="7 23 3 19 7 15" />
+            <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="up-next-label">Up Next</div>
+    <div class="up-next-list" id="upNextList"></div>
+  </aside>
+
+  <!-- ─── BOTTOM PLAYER ─── -->
+  <footer class="player">
+    <div class="player-track">
+      <div class="player-thumb">
+        <div class="g1" id="pThumb"></div>
+      </div>
+      <div class="player-track-info">
+        <h4 id="pTitle">—</h4>
+        <span id="pArtist">Select a track to play</span>
+      </div>
+      <div class="player-fav" id="pFav" style="cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="player-center">
+      <div class="player-btns">
+        <button class="p-ctrl" id="pShuffle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8" />
+            <line x1="4" x2="21" y1="20" y2="3" />
+            <polyline points="21 16 21 21 16 21" />
+            <line x1="15" x2="4" y1="15" y2="4" />
+          </svg>
+        </button>
+        <button class="p-ctrl" id="pPrev">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="19 20 9 12 19 4 19 20" />
+            <line x1="5" x2="5" y1="19" y2="5" />
+          </svg>
+        </button>
+        <button class="p-ctrl main-btn" id="pPlayPause">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+        </button>
+        <button class="p-ctrl" id="pNext">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 15 12 5 20 5 4" />
+            <line x1="19" x2="19" y1="5" y2="19" />
+          </svg>
+        </button>
+        <button class="p-ctrl" id="pRepeat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9" />
+            <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+            <polyline points="7 23 3 19 7 15" />
+            <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+          </svg>
+        </button>
+      </div>
+      <div class="player-progress">
+        <span class="p-time" id="pCurrent">0:00</span>
+        <div class="progress-bar" id="pProgressBar">
+          <div class="progress-fill" id="pFill" style="width:0%"></div>
+        </div>
+        <span class="p-time" id="pTotal">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button class="p-queue player-tool-btn" id="openTimerBtn" title="Study Timer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+      </button>
+      <button class="p-queue player-tool-btn" id="openAmbientBtn" title="Ambient Sounds">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </button>
+      <button class="p-queue" id="btnAddToPlaylist">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" x2="21" y1="6" y2="6" />
+          <line x1="8" x2="21" y1="12" y2="12" />
+          <line x1="8" x2="21" y1="18" y2="18" />
+          <line x1="3" x2="3.01" y1="6" y2="6" />
+          <line x1="3" x2="3.01" y1="12" y2="12" />
+          <line x1="3" x2="3.01" y1="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="p-vol">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          style="color:var(--muted)">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="70" />
+      </div>
+      <button class="p-queue">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ─── MODAL OVERLAY ─── -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+
+  <!-- ─── MODAL LOGIN / REGISTER ─── -->
+  <div class="modal" id="authModal">
+    <button class="modal-close" id="modalClose">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+    <div class="modal-logo">
+      <div class="modal-logo-icon">♪</div>
+      <span>Lofi Hub</span>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login">Log in</button>
+      <button class="modal-tab" data-tab="register">Sign up</button>
+    </div>
+    <div class="modal-alert" id="modalAlert"></div>
+
+    <!-- FORM LOGIN -->
+    <div class="modal-form" id="formLogin">
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+          <button class="toggle-pw" data-target="loginPassword" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn-auth" id="btnLogin">
+        <span>Log in</span>
+        <div class="btn-spinner" id="spinnerLogin"></div>
+      </button>
+      <p class="modal-switch">Don't have an account? <a href="#" data-tab="register">Sign up free</a></p>
+    </div>
+
+    <!-- FORM REGISTER -->
+    <div class="modal-form hidden" id="formRegister">
+      <div class="form-group">
+        <label>Username</label>
+        <div class="input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="5" />
+            <path d="M20 21a8 8 0 1 0-16 0" />
+          </svg>
+          <input type="text" id="regUsername" placeholder="yourname" autocomplete="username" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <input type="email" id="regEmail" placeholder="your@email.com" autocomplete="email" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <input type="password" id="regPassword" placeholder="Ít nhất 6 ký tự" autocomplete="new-password" />
+          <button class="toggle-pw" data-target="regPassword" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn-auth" id="btnRegister">
+        <span>Create account</span>
+        <div class="btn-spinner" id="spinnerRegister"></div>
+      </button>
+      <p class="modal-switch">Already have an account? <a href="#" data-tab="login">Log in</a></p>
+    </div>
+  </div>
+
+  <!-- ─── MODAL TẠO PLAYLIST ─── -->
+  <div class="modal-pl" id="modalPlaylist">
+    <button class="modal-close" id="modalPlClose">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+    <div class="modal-logo">
+      <div class="modal-logo-icon">♫</div>
+      <span>New Playlist</span>
+    </div>
+    <div class="form-group">
+      <label>Playlist name</label>
+      <div class="input-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" x2="21" y1="6" y2="6" />
+          <line x1="8" x2="21" y1="12" y2="12" />
+          <line x1="8" x2="21" y1="18" y2="18" />
+          <line x1="3" x2="3.01" y1="6" y2="6" />
+          <line x1="3" x2="3.01" y1="12" y2="12" />
+          <line x1="3" x2="3.01" y1="18" y2="18" />
+        </svg>
+        <input type="text" id="plName" placeholder="My chill mix..." maxlength="100" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Description <span style="color:var(--muted2);font-weight:400">(optional)</span></label>
+      <div class="input-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="17" y1="10" x2="3" y2="10" />
+          <line x1="21" y1="6" x2="3" y2="6" />
+          <line x1="21" y1="14" x2="3" y2="14" />
+          <line x1="13" y1="18" x2="3" y2="18" />
+        </svg>
+        <input type="text" id="plDesc" placeholder="Tracks for late night study..." maxlength="255" />
+      </div>
+    </div>
+    <button class="btn-auth" id="btnCreatePlaylist">
+      <span>Create Playlist</span>
+      <div class="btn-spinner" id="spinnerPlaylist"></div>
+    </button>
+  </div>
+
+  <!-- ─── CONTEXT MENU ─── -->
+  <div class="context-menu" id="contextMenu">
+    <div class="context-menu-title">Add to playlist</div>
+    <div id="contextMenuPlaylists"></div>
+    <div class="context-menu-item" id="contextNewPlaylist">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      New playlist
+    </div>
+  </div>
+
+  <!-- ─── USER DROPDOWN MENU ─── -->
+  <div class="user-menu" id="userMenu">
+    <div class="user-menu-info">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <div>
+        <p class="user-menu-name" id="userMenuName">Username</p>
+        <p class="user-menu-email" id="userMenuEmail">email</p>
+      </div>
+    </div>
+    <hr class="user-menu-divider" />
+    <button class="user-menu-item danger" id="btnLogout">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <polyline points="16 17 21 12 16 7" />
+        <line x1="21" x2="9" y1="12" y2="12" />
+      </svg>
+      Log out
+    </button>
+  </div>
+
+  <!-- ─── STUDY TIMER MODAL ─── -->
+  <div class="timer-modal" id="timerModal">
+    <div class="timer-wrap">
+
+      <button class="modal-close" id="timerClose">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Tabs -->
+      <div class="timer-tabs">
+        <button class="timer-tab-btn active" data-tab="timer">⏱ Timer</button>
+        <button class="timer-tab-btn" data-tab="history">📋 History</button>
+      </div>
+
+      <!-- ── TAB TIMER ── -->
+      <div class="timer-tab-content" id="tabTimer">
+
+        <!-- Ring -->
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 200 200">
+            <defs>
+              <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7c5cfc" />
+                <stop offset="100%" stop-color="#c084fc" />
+              </linearGradient>
+            </defs>
+            <circle class="timer-ring-bg" cx="100" cy="100" r="88" />
+            <circle class="timer-ring-fill" cx="100" cy="100" r="88" id="timerRingFill" />
+          </svg>
+          <div class="timer-center">
+            <div class="timer-display" id="timerDisplay">00:00:00</div>
+            <div class="timer-label" id="timerLabel">Ready</div>
+          </div>
+        </div>
+
+        <!-- Time input -->
+        <div class="timer-input-row" id="timerInputRow">
+          <div class="timer-input-group">
+            <input type="number" id="inputHours" min="0" max="23" value="0" placeholder="0" />
+            <label>hr</label>
+          </div>
+          <span class="timer-input-sep">:</span>
+          <div class="timer-input-group">
+            <input type="number" id="inputMinutes" min="0" max="59" value="25" placeholder="25" />
+            <label>min</label>
+          </div>
+          <span class="timer-input-sep">:</span>
+          <div class="timer-input-group">
+            <input type="number" id="inputSeconds" min="0" max="59" value="0" placeholder="0" />
+            <label>sec</label>
+          </div>
+        </div>
+
+        <!-- Music selection -->
+        <div class="timer-music-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <select id="timerMusicSelect" class="timer-select">
+            <option value="current">🎵 Current track</option>
+            <option value="all">🎶 All tracks (shuffle)</option>
+            <option value="none">🔇 No music</option>
+          </select>
+        </div>
+
+        <!-- Controls -->
+        <div class="timer-controls">
+          <button class="timer-btn-icon" id="timerReset" title="Reset">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <button class="timer-btn-main" id="timerToggle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </button>
+          <button class="timer-btn-icon" id="timerStop" title="Stop & Save">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ── TAB HISTORY ── -->
+      <div class="timer-tab-content hidden" id="tabHistory">
+        <div class="history-list" id="historyList">
+          <div class="tracks-loading">
+            <div class="loading-spinner"></div>
+            <span>Loading history...</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── STATS MODAL ─── -->
+  <div class="timer-modal" id="statsModal">
+    <div class="stats-wrap">
+      <button class="modal-close" id="statsClose">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="stats-header">
+        <div class="stats-title">📊 My Statistics</div>
+        <div class="stats-subtitle" id="statsUsername">—</div>
+      </div>
+
+      <!-- Overview cards -->
+      <div class="stats-cards" id="statsCards">
+        <div class="stat-card">
+          <div class="stat-card-value" id="statTotalPlays">—</div>
+          <div class="stat-card-label">Total plays</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value" id="statTodayPlays">—</div>
+          <div class="stat-card-label">Played today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value" id="statActiveDays">—</div>
+          <div class="stat-card-label">Active days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value" id="statStudyTime">—</div>
+          <div class="stat-card-label">Study time</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <!-- Genre chart -->
+        <div class="stats-section">
+          <div class="stats-section-title">Genres listened</div>
+          <div id="genreChart" class="genre-chart"></div>
+        </div>
+
+        <!-- Top tracks -->
+        <div class="stats-section">
+          <div class="stats-section-title">Top tracks</div>
+          <div id="topTracks" class="top-tracks-list"></div>
+        </div>
+      </div>
+
+      <!-- Study chart -->
+      <div class="stats-section" style="margin-top:16px">
+        <div class="stats-section-title">Study sessions — last 7 days</div>
+        <div id="studyChart" class="study-chart"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── AMBIENT SOUND MIXER ─── -->
+  <div class="ambient-modal" id="ambientModal">
+    <div class="ambient-wrap">
+
+      <button class="modal-close" id="ambientClose">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="ambient-header">
+        <div class="ambient-title">🎧 Ambient Mixer</div>
+        <div class="ambient-subtitle">Mix background music with lofi music</div>
+      </div>
+
+      <div class="ambient-grid" id="ambientGrid">
+
+        <div class="ambient-card" data-sound="rain">
+          <div class="ambient-icon">🌧️</div>
+          <div class="ambient-name">Rain</div>
+          <input type="range" class="ambient-slider" min="0" max="100" value="0" />
+          <div class="ambient-vol">0%</div>
+        </div>
+
+        <div class="ambient-card" data-sound="thunder">
+          <div class="ambient-icon">⛈️</div>
+          <div class="ambient-name">Thunder</div>
+          <input type="range" class="ambient-slider" min="0" max="100" value="0" />
+          <div class="ambient-vol">0%</div>
+        </div>
+
+        <div class="ambient-card" data-sound="cafe">
+          <div class="ambient-icon">☕</div>
+          <div class="ambient-name">Café</div>
+          <input type="range" class="ambient-slider" min="0" max="100" value="0" />
+          <div class="ambient-vol">0%</div>
+        </div>
+
+        <div class="ambient-card" data-sound="forest">
+          <div class="ambient-icon">🌲</div>
+          <div class="ambient-name">Forest</div>
+          <input type="range" class="ambient-slider" min="0" max="100" value="0" />
+          <div class="ambient-vol">0%</div>
+        </div>
+
+        <div class="ambient-card" data-sound="waves">
+          <div class="ambient-icon">🌊</div>
+          <div class="ambient-name">Waves</div>
+          <input type="range" class="ambient-slider" min="0" max="100" value="0" />
+          <div class="ambient-vol">0%</div>
+        </div>
+
+        <div class="ambient-card" data-sound="fire">
+          <div class="ambient-icon">🔥</div>
+          <div class="ambient-name">Fireplace</div>
+          <input type="range" class="ambient-slider" min="0" max="100" value="0" />
+          <div class="ambient-vol">0%</div>
+        </div>
+
+        <div class="ambient-card" data-sound="wind">
+          <div class="ambient-icon">💨</div>
+          <div class="ambient-name">Wind</div>
+          <input type="range" class="ambient-slider" min="0" max="100" value="0" />
+          <div class="ambient-vol">0%</div>
+        </div>
+
+        <div class="ambient-card" data-sound="keyboard">
+          <div class="ambient-icon">⌨️</div>
+          <div class="ambient-name">Keyboard</div>
+          <input type="range" class="ambient-slider" min="0" max="100" value="0" />
+          <div class="ambient-vol">0%</div>
+        </div>
+
+      </div>
+
+      <div class="ambient-footer">
+        <button class="ambient-btn-reset" id="ambientReset">Reset all</button>
+        <button class="ambient-btn-close" id="ambientDone">Done</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
